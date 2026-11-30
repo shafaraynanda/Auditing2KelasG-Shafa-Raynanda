@@ -1,0 +1,45 @@
+﻿Laporan Penjelasan: Arsitektur & Alur Proses Fase II — Seleksi Sampel dan Uji Saldo Piutang (Langkah 10–11)
+Halaman simulasi Arsitektur & Alur Proses Fase II: Seleksi Sampel dan Uji Saldo Piutang (Bab 17 — Arens, Elder, & Beasley, Edisi ke-18) menggambarkan jembatan operasional antara perencanaan sampel di Fase I (Langkah 1–9), pelaksanaan seleksi serta pengujian saldo piutang di Fase II (Langkah 10–11), dan evaluasi keandalan populasi di Fase III (Langkah 12–14) termasuk jalur Feedback Loop saat populasi ditolak.
+Pada skenario acuan aktif (Diterima: 15.000), dari total populasi 40 akun piutang usaha senilai $207.295, terdapat 3 akun di atas Tolerable Misstatement ($15.000) senilai $88.955 yang diuji 100% dan 16 akun sampel awal (9 akun Stratum 2 + 7 akun Stratum 3) yang ditarik dari populasi tersampel $118.340 (37 akun) berdasarkan ARIA 14% (CF = 2), sehingga total 19 akun (nilai tercatat $146.055 vs. nilai audit $145.666) diuji dengan salah saji netto sampel sebesar $389.
+1. Ringkasan Angka Utama (Skenario Acuan Normal)
+* Masukan Fase I: Total populasi $207.295 (40 akun) dibagi menjadi Stratum 1 (> $15.000) sebanyak 3 akun ($88.955) yang diuji 100%, dan populasi tersampel $118.340 (37 akun) yang menghasilkan ukuran sampel awal  akun ($\frac{\$118.340}{\$15.000} \times 2 = 15,8 \approx 16$ akun pada ARIA 14%, CF = 2), dialokasikan 9 akun ke Stratum 2 (15.000) dan 7 akun ke Stratum 3 (< $5.000).
+* Eksekusi & Temuan Langkah 10–11: Dari 19 akun yang diuji (16 sampel + 3 item 100%), nilai tercatat $146.055 dibandingkan dengan nilai audit $145.666, menghasilkan salah saji netto sampel $389 akibat efek saling-hapus antara kurang saji di Stratum 1 (-$2.740) dan lebih saji di Stratum 2 (+$971) serta Stratum 3 (+$2.158).
+* Serah-Terima & Keputusan Fase III: Pada skenario acuan normal, Point Estimate proyeksi populasi sebesar $2.140 ditambah cadangan risiko sampling $4.200 menghasilkan batas atas estimasi $6.340, yang masih jauh di bawah Tolerable Misstatement (TM) $15.000 (sisa margin aman $8.660), sehingga populasi diterima.
+2. Alur Enam Tahap Arsitektur Fase II & Keterhubungannya
+   1. 01 · Masukan Fase I  Fase II: Menerima ukuran sampel awal () dan pemisahan 3 akun Stratum 1 (> $15.000, $88.955) untuk diuji penuh, sementara 37 akun ($118.340) pada Stratum 2 ($71.235 / 10 akun) dan Stratum 3 ($47.105 / 27 akun) menjadi sasaran penarikan sampel.
+   2. 02 · Langkah 10 (Seleksi Sampel Representatif): Memilih item secara objektif menggunakan Acak Terstratifikasi (9 Stratum 2 + 7 Stratum 3), Sistematis (interval ), atau PPS untuk Monetary Unit Sampling (MUS) berbasis nilai dolar kumulatif—dengan simulasi PPS acuan (12 akun, $7.376, sampel 4, interval $1.844, titik awal $822) yang menunjukkan dolar terpilih ($822, $2.666, $4.510, $6.354) dan akun yang melebihi interval (seperti Item 7 senilai $2.125) selalu terambil.
+   3. 03 · Langkah 11 (Eksekusi Uji Audit): Mengirim konfirmasi positif di bawah kendali KAP (permintaan ke-1 dan ke-2) dan menjalankan prosedur alternatif bagi non-responden (penerimaan kas kemudian, dokumen pengiriman, dan faktur penjualan). Selisih waktu (timing differences, seperti kas atau barang dalam perjalanan) dipisahkan dari salah saji klien; jika prosedur alternatif gagal/tidak dilakukan (mengacu pada Bab 16), saldo tidak terkonfirmasi diperlakukan sebagai lebih saji 100% saat proyeksi di Fase III.
+   4. 04 · Pencatatan Salah Saji Sampel ($389): Merekam selisih nilai tercatat vs. nilai audit per stratum (Stratum 1: -$2.740, Stratum 2: +$971, Stratum 3: +$2.158; total netto +$389). Karena terdapat arah kurang saji dan lebih saji antarstratum, proyeksi Langkah 12 dihitung per stratum.
+   5. 05 · Serah-Terima ke Fase III (Langkah 12–14): Memproyeksikan salah saji (Langkah 12), menganalisis sifat salah saji termasuk indikasi kecurangan (Langkah 13), dan menguji akseptabilitas (Langkah 14: Point Estimate + cadangan risiko sampling  TM $15.000).
+   6. 06 · Feedback Loop (Jika Populasi Ditolak): Bila estimasi salah saji + risiko sampling melampaui TM $15.000, auditor menempuh Feedback Loop ke Fase II untuk menambah sampel  dan memperluas uji, meminta koreksi klien, merevisi Control Risk / ARIA ke Fase I, atau meninjau ulang hingga akhir audit (dengan risiko memodifikasi opini bila tidak dikoreksi).
+3. Rekapitulasi Skedul Salah Saji Sampel (19 Akun Diuji)
+Stratum
+	Kriteria Saldo
+	N Diuji
+	Nilai Tercatat
+	Nilai Audit
+	Salah Saji Klien
+	Stratum 1
+	> $15.000 (100%)
+	3
+	$88.955
+	$91.695
+	$(2.740)
+	Stratum 2
+	$5.000 – $15.000
+	9
+	$43.995
+	$43.024
+	$971
+	Stratum 3
+	< $5.000
+	7
+	$13.105
+	$10.947
+	$2.158
+	Total Sampel & 100%
+	—
+	19
+	$146.055
+	$145.666
+	$389

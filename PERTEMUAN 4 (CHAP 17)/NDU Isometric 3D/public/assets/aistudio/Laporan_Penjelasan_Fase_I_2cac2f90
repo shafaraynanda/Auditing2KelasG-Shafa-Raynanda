@@ -1,0 +1,49 @@
+﻿Laporan Penjelasan: Arsitektur Sistemik — Fase I: Rencanakan Sampel (Langkah 1–9)
+Diagram virtual pada halaman aktif (Bab 17 — Audit Sampling untuk Pengujian Rincian Saldo) memetakan alur keputusan perencanaan sampel piutang usaha (total populasi $207.295 dari 40 akun pelanggan), integrasi Hub Model Risiko Audit (Lane 1), stratifikasi populasi, kalkulasi ukuran sampel awal (), serah-terima ke Fase II (Langkah 10–11), serta jalur evaluasi dan umpan balik penolakan pada Fase III (Langkah 12–14).
+Pada Kasus Acuan Normal yang aktif, Tolerable Misstatement (TM) ditetapkan $15.000, ARIA sebesar 14% (keyakinan 86%, Confidence Factor / CF = 2,00), Expected Misstatement (EPM) = $0, dan ukuran sampel awal () = 16 akun (9 akun Stratum 2 + 7 akun Stratum 3) yang ditambah 3 akun Stratum 1 (uji 100% non-sampling senilai $88.955), sehingga total 19 akun diperiksa.
+1. Ringkasan Angka Utama (Kasus Acuan Normal)
+* Total Populasi Piutang (Langkah 1): $207.295 terdiri atas 40 akun pelanggan (berdasarkan acuan Tabel 17-1, Gambar 17-2, dan Tabel 17-6 Arens, Elder & Beasley, Edisi ke-18).
+* Pos Uji 100% — Stratum 1 (Langkah 2): Saldo di atas TM ($15.000) sebanyak 3 akun bernilai $88.955 (42,9% dari total nilai dolar; 7,5% dari jumlah akun), diperlakukan sebagai pengujian 100% (non-sampling).
+* Populasi Tersampel — Stratum 2 & Stratum 3 (Langkah 4): Sisa populasi setelah memisahkan Stratum 1 adalah $118.340 (37 akun), terbagi menjadi:
+   * Stratum 2 ($5k–TM): 10 akun (25,0% jumlah akun) dengan nilai $71.235 (34,4% nilai dolar).
+   * Stratum 3 (< $5k): 27 akun (67,5% jumlah akun) dengan nilai $47.105 (22,7% nilai dolar).
+* Parameter Risiko & Materialitas (Langkah 6–8): TM = $15.000, CR = Sedang, IR = Rendah, SAP & STOT = Mendukung Moderat, menghasilkan ARIA = 14% (CF = 2,00), serta EPM = $0 (rasio EPM/TM = 0,00).
+* Ukuran Sampel Awal (Langkah 9): 16 akun (9 Stratum 2 + 7 Stratum 3), sehingga total akun yang diperiksa bersama 3 akun Stratum 1 adalah 19 akun.
+2. Struktur Alur Sistemik Diagram
+Diagram dibagi menjadi Hub ARM (Lane 1), Fase I (Langkah 1–9) dalam empat kelompok, serta keterhubungan ke Fase II dan Fase III:
+1. Hub ARM (Lane 1) & Kelompok 3 (Langkah 6–8 — Risiko & TM): Menggunakan kerangka model risiko audit () bersama hasil SAP & STOT dan TM ($15.000) untuk menurunkan ARIA = 14% (CF = 2,00) dan mencatat EPM = $0.
+2. Kelompok 1 (Langkah 1–2 — Lingkup & Pos Uji 100%): Menetapkan tujuan pengujian saldo akhir piutang ($207.295 / 40 akun) dan memisahkan 3 akun > 88.955) ke Stratum 1 untuk diuji 100%.
+3. Kelompok 2 (Langkah 3–5 — Struktur & Unit): Mendefinisikan salah saji moneter, menetapkan sisa populasi tersampel ($118.340 / 37 akun pada Stratum 2 dan Stratum 3), dan memilih unit sampling (akun pelanggan pada mode Nonstatistis Terstratifikasi, atau unit $1 PPS pada mode MUS).
+4. Kelompok 4 (Langkah 9 — Kalkulasi Ukuran Sampel Awal ): Menghitung jumlah sampel awal dengan rumus:
+$$n = \frac{\text{Populasi Tersampel}}{\text{TM}} \times \text{CF} = \frac{\$118.340}{\$15.000} \times 2,00 = 15,78 \rightarrow 16\text{ akun}$$
+Alokasi diarahkan lebih besar ke Stratum 2 (9 dari 10 akun) dibanding Stratum 3 (7 dari 27 akun) karena saldo per akun pada Stratum 2 lebih besar. Disebut awal karena kecukupannya baru dipastikan di Langkah 14.
+5. Serah-Terima Fase II (Langkah 10–11) & Feedback Loop Fase III (Langkah 12–14):
+   * Fase II: Menarik 16 sampel secara acak terstratifikasi (Langkah 10) dan melakukan konfirmasi piutang beserta pengujian 3 pos uji 100% ($88.955) (Langkah 11).
+   * Fase III: Memproyeksikan salah saji dan memutuskan Terima vs. Tolak (Langkah 12–14). Jika ditolak, jalur Feedback Loop memicu revisi CR naik dan penurunan ARIA, lalu menghitung ulang ukuran sampel ().
+3. Ringkasan Stratifikasi & Skenario Simulator
+Stratifikasi Populasi Acuan (40 Akun = $207.295)
+Stratum
+	Kriteria Saldo
+	Jumlah Akun
+	Nilai Populasi
+	Perlakuan
+	Stratum 1
+	> $15.000 (TM)
+	3 akun (7,5%)
+	$88.955 (42,9%)
+	Uji 100% (non-sampling)
+	Stratum 2
+	$5.000 – $15.000
+	10 akun (25,0%)
+	$71.235 (34,4%)
+	Sampel (9 akun terpilih)
+	Stratum 3
+	< $5.000
+	27 akun (67,5%)
+	$47.105 (22,7%)
+	Sampel (7 akun terpilih)
+	Mode & Skenario pada Simulator
+      * Kasus Acuan Normal (ARIA 14%, n = 16): CR Sedang, IR Rendah, SAP Mendukung Moderat, TM = $15.000, EPM = $0 → CF = 2,00, n = 16 akun (9 S2 + 7 S3).
+      * Kontrol Lemah (CR = 100%, ARIA 5%): Pengendalian lemah menaikkan risiko dan menurunkan ARIA menjadi 5% sehingga CF dan ukuran sampel (n) naik.
+      * Mode MUS (Unit $1 PPS): Mengubah unit sampling dari akun pelanggan menjadi unit dolar ($1) dengan probabilitas pemilihan sebanding nilai saldo (Probability Proportional to Size).
+      * Simulasi Penolakan Fase III (Feedback Loop): Menggambarkan skenario saat hasil evaluasi Langkah 14 menolak populasi sehingga CR direvisi naik, ARIA diturunkan, dan sampel dihitung ulang.

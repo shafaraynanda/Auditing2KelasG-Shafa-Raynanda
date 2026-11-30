@@ -1,0 +1,51 @@
+﻿Laporan Penjelasan: Fase III — Evaluasi Hasil Sampling Audit (Langkah 12–14)
+Halaman simulasi Laporan Analisis: Fase III — Evaluasi Hasil (Langkah 12–14) (Panduan Pembuatan Diagram Arsitektur) memetakan alur evaluasi kuantitatif dan kualitatif pada Pengujian Rincian Saldo (Tests of Details of Balances) berdasarkan Arens, Elder, & Beasley, Auditing and Assurance Services: An Integrated Approach, Edisi ke-18, Bab 17 (hlm. 609–638)—mulai dari proyeksi salah saji dan risiko sampling (Langkah 12), analisis sifat serta penyebab temuan (Langkah 13), hingga gerbang keputusan terhadap Tolerable Misstatement (TM) dan jalur eskalasi penolakan (Langkah 14).
+Pada skenario aktif Kasus Acuan Normal ($2.140), dari nilai buku populasi tercatat $207.295, nilai sampel yang diuji $37.680, dan salah saji faktual sampel $389 (dengan sifat Non-Sistemik / Klerikal Terisolasi yang konsisten dengan Control Risk / CR awal dan ARIA 14%), diperoleh Point Estimate (PE) sebesar $2.140 (14,3% dari TM $15.000) dan margin risiko (TM − PE) sebesar $12.860, sehingga keputusan akhir Langkah 14 menyatakan Populasi DITERIMA — Saldo Disajikan Secara Wajar.
+1. Ringkasan Hasil Skenario Aktif (Kasus Acuan Normal)
+* Input & Acuan Hub ARM (Fase I): Tolerable Misstatement (TM) = $15.000, ARIA = 14%, CR Awal = Moderat, nilai buku populasi tercatat $207.295, nilai sampel yang diuji $37.680, dan salah saji sampel $389 (masukan dari Fase II · Langkah 10–11).
+* Proyeksi & Risiko Sampling (Langkah 12A–12B): Metode Nonstatistis — Proyeksi Proporsional (Kasus Acuan) menghasilkan Point Estimate (PE) = $2.140 (14,3% terhadap TM), menyisakan margin TM − PE sebesar $12.860 (sekitar 86% ruang cadangan di bawah TM) dengan evaluasi risiko sampling yang memadai.
+* Analisis Kualitatif & Keputusan (Langkah 13–14): Temuan bersifat Non-Sistemik / Klerikal Terisolasi dan konsisten dengan CR awal; karena PE (15.000) dengan cadangan risiko memadai, populasi DITERIMA dan siap dilanjutkan ke pengajuan koreksi salah saji faktual ($389, kecuali clearly trivial) serta agregasi ke Fase IV (Bab 24).
+2. Alur Arsitektur Fase III & Jejak Transmisi Paket
+Diagram alur menghubungkan Fase I (Hub ARM) dan Fase II (Langkah 10–11) ke Fase III (Langkah 12–14), lalu mengarah ke Fase IV (Bab 24) atau 4 Jalur Tindakan Penolakan:
+   1. T01–T02 · Penetapan Ambang & Penerimaan Data: Hub ARM (Fase I) memasok TM = $15.000, ARIA = 14%, dan CR Awal (Moderat) ke Langkah 14, sementara Fase II (Langkah 10–11) mengirimkan salah saji sampel $389 ke Langkah 12A.
+   2. T03 · Langkah 12A (Proyeksi / Point Estimate) & Langkah 12B (Risiko Sampling):
+   * Langkah 12A mengekstrapolasikan salah saji sampel ke seluruh populasi (PE = $2.140 pada kasus acuan), dengan catatan proyeksi saja belum cukup tanpa memperhitungkan risiko sampling.
+   * Langkah 12B mengevaluasi kemungkinan salah saji populasi aktual melampaui TM (margin TM − PE = $12.860): secara subjektif menggunakan 4 faktor pada sampling nonstatistis, melalui Upper Misstatement Bound (UMB) pada MUS, atau melalui interval keyakinan (PE ± Precision) pada variables sampling.
+   3. T04 · Langkah 13 (Analisis Sifat & Penyebab): Menilai kualitas setiap temuan—apakah non-sistemik (klerikal) atau sistemik / kegagalan pengendalian, memeriksa konsistensi terhadap CR awal, menelusuri dampak ke siklus/akun lain, serta memisahkan salah saji faktual dari proyeksi.
+   4. T05–T07 · Langkah 14 (Gerbang Keputusan & Penutupan Siklus):
+   * Jalur Diterima: Jika proyeksi dan risiko sampling berada di bawah TM dengan margin memadai dan sifat temuan konsisten dengan CR, saldo dinyatakan wajar, usulan koreksi atas salah saji faktual ($389) diajukan (kecuali clearly trivial), dan hasil diagregasikan ke Fase IV (Bab 24) untuk penyelesaian dan opini audit.
+   * Jalur Jika Ditolak (4 Jalur Tindakan): Bila estimasi salah saji dan risiko sampling mencapai atau melampaui TM (seperti pada skenario Penolakan: Sistemik > TM atau Penolakan: MUS Bound ($51.299)):
+   * Jalur A (Evaluasi Agregat): Menunda keputusan hingga segmen lain selesai untuk memeriksa offsetting misstatements antar-akun.
+   * Feedback Loop B (Kembali ke Fase II): Memperluas ukuran sampel guna menurunkan sampling risk (dengan mempertimbangkan biaya dan waktu).
+   * Feedback Loop C (Kembali ke Hub ARM): Merevisi CR naik dan menurunkan ARIA (menyesuaikan parameter di luar rumus ARM formal).
+   * Jalur D (Koreksi / Opini): Meminta penyesuaian/koreksi populasi atau reaudit subledger, atau memodifikasi opini (Wajar Dengan Pengecualian / Tidak Wajar) di Fase IV.
+3. Perbandingan Metode Evaluasi pada Referensi Bab 17
+Dimensi Evaluasi
+	Mekanisme Langkah 12–13
+	Kriteria Langkah 14 vs. TM
+	Jalur Jika Populasi Ditolak
+	Sampling Nonstatistis (Tabel 17-1 & Kasus Acuan)
+	Proyeksi weighted-average per stratum atau proporsional; evaluasi subjektif atas margin TM − PE, cakupan 100%, arah, dan besaran item
+	Point Estimate jauh di bawah TM dan sifat salah saji konsisten dengan CR awal
+	Tunda untuk agregasi, perluas sampel (Fase II), naikkan CR & turunkan ARIA (Hub ARM), atau koreksi populasi / modifikasi opini
+	Monetary Unit Sampling (MUS) (Tabel 17-8 & 17-10)
+	Hitung Projected Misstatement per interval + Basic Precision + Incremental Allowance  Upper Misstatement Bound (UMB)
+	UMB  TM pada tingkat ARIA yang ditetapkan (misalnya 5% atau 10%)
+	Jika UMB > TM (misalnya $51.299), periksa akar penyebab, perluas sampel, atau minta klien koreksi subledger dan lakukan reaudit
+	Variables Sampling (Difference Estimation · Hart Lumber)
+	Ekstrapolasi rata-rata selisih sampel  ukuran populasi (), lalu bentuk interval keyakinan PE  Precision dengan ARIA & ARIR
+	Batas atas dan batas bawah interval keyakinan berada di dalam rentang TM
+	Risiko penolakan keliru (ARIR) mendorong perluasan ukuran sampel apabila populasi sebenarnya wajar, atau revisi estimasi standar deviasi
+	Sources
+1. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+2. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+3. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+4. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+5. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+6. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+7. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+8. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+9. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+10. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+11. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de
+12. https://notebook.google.com/notebook/b8c3df33-1774-46ec-a3ea-a67c232d08de

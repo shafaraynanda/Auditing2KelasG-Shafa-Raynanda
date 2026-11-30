@@ -1,0 +1,68 @@
+﻿Laporan Penjelasan: Lane 1 — Hub Model Risiko Audit & Materialitas
+Halaman simulasi Lane 1 — Hub Model Risiko Audit & Materialitas (Panduan Pembuatan Diagram Arsitektur) menghubungkan penilaian risiko audit (Bab 9: Audit Risk Model) dan alokasi materialitas (Bab 8 & Bab 17: Audit Sampling Saldo) berdasarkan acuan Arens, Elder, & Beasley (2023), Auditing and Assurance Services: An Integrated Approach, 18th Ed.
+Pada tampilan aktif saat ini (Skenario Normal / Acuan Bab 17), hasil utamanya adalah Planned Detection Risk (PDR) sebesar 20,0%, ARIA 14% (CF = 2,00), ukuran sampel rincian saldo sebanyak 16 item, dan populasi diterima (Wajar) karena Upper Misstatement Bound (UMB) sebesar $10.583 berada di bawah Tolerable Misstatement (TM) sebesar $15.000.
+1. Ringkasan Hasil Skenario Aktif (Normal / Acuan Bab 17)
+* Input Risiko & Materialitas:
+   * Acceptable Audit Risk (AAR): 5,0% (Audit Assurance 95,0%).
+   * Inherent Risk (IR): 50% (Moderat).
+   * Control Risk (CR): 50% (Moderat · ARO Diuji).
+   * Hasil SAP & STOT: Baik / Memuaskan (tidak ada indikasi salah saji).
+   * Performance Materiality Akun: $20.000 (acuan 50%–75% materialitas keseluruhan).
+   * Tolerable Misstatement (TM): $15.000 (12,7% dari populasi).
+   * Nilai Populasi yang Disampel: $118.340.
+* Output Perhitungan & Evaluasi:
+   * Planned Detection Risk (PDR): 20,0% (Moderat).
+   * Parameter Keyakinan (Langkah 7): ARIA 14% (Keyakinan 86%, Confidence Factor / CF = 2,00) dan ARIR = 20% ().
+   * Ukuran Sampel Saldo (): 16 item sampel (intensitas bukti: Moderat).
+   * Evaluasi Populasi (Langkah 14): Point Estimate salah saji $6.589 + Allowance Risiko Sampling $3.994 = UMB $10.583 ( TM $15.000), dengan selisih (margin) terhadap TM sebesar $8.411 sehingga populasi dinyatakan DITERIMA (Wajar).
+2. Alur Arsitektur Diagram (Dari Input ke Evaluasi)
+Diagram alur menghubungkan komponen input ke Hub Lane 1 lalu bercabang ke penentuan bukti dan ambang evaluasi:
+   1. Input Risiko & Materialitas (Node A1–A4 & C1): Menampung parameter penugasan (AAR), kondisi klien (IR), pengendalian & ARO (CR), hasil prosedur analitis substantif & pengujian pengendalian/transaksi (SAP & STOT), serta alokasi Performance Materiality.
+   2. ARM Hub — Penentuan PDR (Node A): Menghitung batas risiko kegagalan bukti rincian saldo mendeteksi salah saji di atas Performance Materiality:
+$$\text{PDR} = \frac{\text{AAR}}{\text{IR} \times \text{CR}} = \frac{0,050}{0,50 \times 0,50} = \frac{0,050}{0,250} = 20,0\%$$
+PDR merupakan satu-satunya variabel dependen dalam model risiko audit dan bergerak searah dengan AAR serta berbalik arah dengan IR dan CR.
+   3. Penentuan Bukti — Parameter Keyakinan & Ukuran Sampel (Node B & Langkah 7/9):
+      * PDR  ARIA (Searah): Menetapkan ARIA = 14% (keyakinan 86%, CF = 2,00) yang disinkronkan dengan hasil SAP & STOT yang memuaskan, serta ARIR = 20% ().
+      * Ukuran Sampel Nonstatistik (): Dihitung menggunakan formula acuan:
+$$n = \frac{\text{Populasi Tercatat}}{\text{Tolerable Misstatement (TM)}} \times \text{CF} = \frac{\$118.340}{\$15.000} \times 2,00 = 15,78 \rightarrow 16\text{ item}$$
+         4. Ambang Evaluasi Populasi (Node C & Langkah 14): Membandingkan estimasi salah saji gabungan (UMB = $6.589 + $3.994 = $10.583) terhadap batas TM ($15.000). Karena UMB  TM, proyeksi salah saji beserta risiko sampling dinilai tidak melebihi batas toleransi.
+3. Sensitivitas Parameter & Perbandingan 3 Skenario
+Arah Sensitivitas Jika Faktor Dinaikkan
+            * AAR naik: PDR naik (searah), ARIA naik (searah), ukuran sampel () turun (terbalik).
+            * IR naik: PDR turun (terbalik), ARIA turun (terbalik), ukuran sampel () naik (searah).
+            * CR naik (kontrol lemah): PDR turun (terbalik), ARIA turun (terbalik), ukuran sampel () naik (searah).
+            * Hasil memuaskan SAP / STOT naik: PDR tetap pada model, ARIA naik (searah), ukuran sampel () turun (terbalik).
+            * TM naik: Tidak memengaruhi PDR maupun ARIA, sementara ukuran sampel () turun (terbalik).
+Matriks Perbandingan Skenario (Populasi $118.340)
+Parameter
+	Risiko Tinggi
+	Normal (Acuan)
+	Risiko Rendah
+	AAR (Assurance)
+	2,0% (98%)
+	5,0% (95%)
+	5,0% (95%)
+	IR & CR
+	IR 100%, CR 100%
+	IR 50%, CR 50%
+	IR 30%, CR 30%
+	PDR
+	2,0%
+	20,0%
+	55,6%
+	SAP & STOT
+	Tidak Memuaskan
+	Baik
+	Baik
+	ARIA (CF)
+	5% (3,00)
+	14% (2,00)
+	30% (1,21)
+	TM
+	$10.000
+	$15.000
+	$22.500
+	Ukuran Sampel ()
+	36 item
+	16 item
+	7 item

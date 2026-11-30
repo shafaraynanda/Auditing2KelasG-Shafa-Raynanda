@@ -1,0 +1,6 @@
+{
+  "name": "NDU Isometric 3D — Builder & Lab Audit Sampling",
+  "description": "Simulasi Isometric 3D Builder operasional PT Nusantara Distribusi Utama (5 zona bisnis) terintegrasi penuh dengan Lab Audit Sampling Bab 17 Arens (Lane 1 Hub ARM, Fase I–III, Tabel 17-1, PPS Tabel 17-4, & Feedback Loop).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

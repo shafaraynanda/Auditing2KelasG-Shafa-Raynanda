@@ -1,0 +1,115 @@
+﻿Berikut adalah penjelasan rinci mengenai Bab 17: Audit Sampling for Tests of Details of Balances dari buku Auditing and Assurance Services karya Arens, Elder, dan Beasley 1-3.
+1. Konsep Utama: Pengujian Rincian Saldo vs. Pengujian Pengendalian
+Pengujian sampling pada rincian saldo (Tests of Details of Balances / TDB) memiliki fokus yang berbeda dibandingkan pengujian pengendalian (Tests of Controls) dan pengujian substantif transaksi (Substantive Tests of Transactions) 4, 5:
+* Pengujian Pengendalian & Transaksi (Bab 15): Mengukur exception rate atau tingkat frekuensi deviasi/kesalahan dalam persen (apakah prosedur pengendalian berjalan atau tidak) 5, 6.
+* Pengujian Rincian Saldo (Bab 17): Mengukur salah saji moneter dalam satuan nilai mata uang (Dolar/Rupiah) pada saldo akun neraca (seperti Piutang Usaha atau Persediaan) untuk menentukan apakah saldo tersebut disajikan secara wajar (fairly stated) 5, 7.
+2. Diagram Alur Proses (Mermaid Diagram)
+graph TD
+    classDef input fill:#f59e0b,stroke:#b45309,color:#fff,stroke-width:2px;
+    classDef phase1 fill:#1d4ed8,stroke:#1e40af,color:#fff,stroke-width:2px;
+    classDef phase2 fill:#0284c7,stroke:#0369a1,color:#fff,stroke-width:2px;
+    classDef phase3 fill:#15803d,stroke:#166534,color:#fff,stroke-width:2px;
+    classDef branch fill:#7e22ce,stroke:#6b21a8,color:#fff,stroke-width:2px;
+    classDef reject fill:#dc2626,stroke:#991b1b,color:#fff,stroke-width:2px;
+
+
+    subgraph Inputs ["Input & Penggerak Risiko Audit"]
+        ARM["Audit Risk Model: ARIA = AAR / (IR × CR)"]:::input
+        TM["Tolerable Misstatement (TM)"]:::input
+    end
+
+
+    subgraph Phase1 ["FASE 1: Perencanaan Sampel (Langkah 1-9)"]
+        S1["1. Tetapkan Tujuan Pengujian Details of Balances"]:::phase1
+        S2["2. Tentukan Keberlakuan Audit Sampling"]:::phase1
+        S3["3. Definisikan Salah Saji (Monetary Misstatement)"]:::phase1
+        S4["4. Definisikan Populasi & Stratifikasi"]:::phase1
+        S5["5. Definisikan Unit Sampling (Akun / $1 Unit)"]:::phase1
+        S6["6. Tetapkan Tolerable Misstatement (TM)"]:::phase1
+        S7["7. Tetapkan ARIA (Acceptable Risk of Incorrect Acceptance)"]:::phase1
+        S8["8. Estimasi Salah Saji Populasi (EPER/EPM)"]:::phase1
+        S9["9. Hitung Ukuran Sampel Awal (n)"]:::phase1
+    end
+
+
+    subgraph Branches ["Jalur Metode Audit Sampling"]
+        NONSTAT["Nonstatistical Sampling<br>(Formula AICPA / Judgement)"]:::branch
+        MUS["Monetary Unit Sampling (MUS)<br>(Unit = $1, PPS Selection)"]:::branch
+        VAR["Variables Sampling<br>(Difference / Ratio / MPU Estimation)"]:::branch
+    end
+
+
+    subgraph Phase2 ["FASE 2: Eksekusi Sampel (Langkah 10-11)"]
+        S10["10. Pilih Sampel (Acak / Sistematik / PPS)"]:::phase2
+        S11["11. Lakukan Prosedur Audit (Konfirmasi / Prosedur Alternatif)"]:::phase2
+    end
+
+
+    subgraph Phase3 ["FASE 3: Evaluasi Hasil (Langkah 12-14)"]
+        S12["12. Generalisasi Hasil ke Populasi"]:::phase3
+        S13["13. Analisis Akar Penyebab Salah Saji"]:::phase3
+        S14{"14. Keputusan Penerimaan Populasi"}:::phase3
+    end
+
+
+    subgraph Actions ["Tindakan Jika Populasi Ditolak"]
+        REJ["Populasi Ditolak (Upper Bound > TM)"]:::reject
+        ACT1["Perluas Ukuran Sampel"]:::reject
+        ACT2["Uji Bidang Audit Lain / Jurnal Penyesuaian Klien"]:::reject
+    end
+
+
+    ARM --> S7
+    TM --> S6
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> S9
+    S9 --> NONSTAT & MUS & VAR
+    NONSTAT & MUS & VAR --> S10
+    S10 --> S11 --> S12 --> S13 --> S14
+    S14 -- "Hasil < TM (Diterima)" --> ACC["Populasi Diterima Sebagai Fairly Stated"]:::phase3
+    S14 -- "Hasil > TM (Ditolak)" --> REJ
+    REJ --> ACT1 & ACT2
+    ACT1 -. "Feedback Loop" .-> S9
+
+3. 14 Langkah Audit Sampling dalam Pengujian Rincian Saldo
+Proses sampling untuk rincian saldo terbagi dalam 3 fase utama yang mencakup 14 langkah sistematis 426–428:
+Fase A: Perencanaan Sampel (Steps 1–9)
+1. Menyatakan Tujuan Pengujian Audit: Menilai apakah saldo akun yang diuji (misal: Piutang Usaha) disajikan secara wajar tanpa salah saji material 7, 8.
+2. Menentukan Keberlakuan Audit Sampling: Sampling berlaku jika auditor ingin menarik kesimpulan tentang populasi berdasarkan sebagian item. Jika auditor hanya memeriksa item bernilai sangat besar (100% audit) dan mengabaikan sisanya, maka sampling tidak berlaku 9.
+3. Mendefinisikan Salah Saji (Misstatement): Setiap kondisi di mana nilai buku klien berbeda dari nilai audit yang sebenarnya (setelah menyesuaikan selisih waktu/kondisi wajar) 10.
+4. Mendefinisikan Populasi & Stratifikasi: Populasi adalah total item penyusun nilai buku tercatat 10. Auditor sering membagi populasi menjadi beberapa kelompok (strata) berdasarkan besarnya nilai moneter (Stratified Sampling) agar item berisiko/bernilai besar mendapat porsi pengujian lebih tinggi 11, 12.
+5. Mendefinisikan Unit Sampling: Biasanya berupa akun pelanggan individual, nomor faktur, atau unit mata uang individual (\$1/Rp1) 13, 14.
+6. Menentukan Salah Saji yang Dapat Ditoleransi (Tolerable Misstatement / TM): Alokasi performance materiality untuk prosedur sampling tertentu. Semakin kecil TM yang ditetapkan, semakin besar ukuran sampel yang dibutuhkan 15.
+7. Menentukan Risiko Penerimaan yang Salah (Acceptable Risk of Incorrect Acceptance / ARIA): Risiko auditor menyimpulkan bahwa saldo akun tidak salah saji material, padahal kenyataannya mengandung salah saji material 16.
+8. Mengestimasi Salah Saji Populasi: Auditor membuat perkiraan awal salah saji berdasarkan pengalaman tahun sebelumnya atau sampel pendahuluan 17.
+9. Menentukan Ukuran Sampel Awal (Initial Sample Size): Dihitung berdasarkan TM, ARIA, estimasi salah saji populasi, dan total nilai populasi 18, 19.
+Fase B: Pemilihan Sampel & Eksekusi (Steps 10–11)
+1. Memilih Sampel: Menggunakan metode probabilistik (acak sederhana, sistematik, atau Probability Proportional to Size / PPS) atau nonprobabilistik (haphazard, block) 20, 21.
+2. Melaksanakan Prosedur Audit: Memeriksa item sampel melalui konfirmasi ke pihak ketiga, pengujian dokumen pendukung, atau prosedur alternatif untuk non-responden 22.
+Fase C: Evaluasi Hasil (Steps 12–14)
+1. Menggeneralisasi dari Sampel ke Populasi: Proyeksi salah saji dari sampel ke seluruh populasi (Point Estimate) ditambah penyesuaian risiko sampling (Sampling Risk / Upper Bound) 23-25.
+2. Menganalisis Salah Saji: Menganalisis sifat dan akar penyebab kesalahan (apakah akibat kekeliruan tidak sengaja atau potensi kecurangan/kesalahan sistemis) 26.
+3. Menentukan Penerimaan Populasi: Membandingkan batas salah saji (Upper Bound / Point Estimate + Sampling Risk) dengan Tolerable Misstatement 24, 27.
+4. Risiko Penerimaan yang Salah (ARIA) & Model Risiko Audit
+ARIA merupakan elemen krusial dalam menentukan ukuran sampel dan tingkat keyakinan audit 16. ARIA memiliki hubungan terbalik dengan ukuran sampel: semakin rendah ARIA yang ditargetkan auditor, semakin banyak sampel yang harus diambil 28.
+Faktor-faktor yang menentukan besarnya ARIA berdasarkan Model Risiko Audit (\\(DR = \frac{AAR}{IR \times CR}\\)) 29-31:
+* Efektivitas Pengendalian Internal (Control Risk / CR): Pengendalian internal yang kuat menurunkan CR, sehingga auditor dapat menetapkan ARIA lebih tinggi (ukuran sampel lebih kecil) 28, 32.
+* Risiko Bawaan (Inherent Risk / IR): Jika risiko bawaan rendah, ARIA dapat ditingkatkan 32.
+* Hasil Pengujian Substantif Transaksi (STOT): Jika pengujian transaksi sebelumnya menunjukkan hasil baik tanpa salah saji, ARIA dapat ditingkatkan 32.
+* Prosedur Analitis Substantif (SAP): Hasil prosedur analitis yang memuaskan memberi bukti tambahan sehingga ARIA dapat dinaikkan 17, 32.
+* Acceptable Audit Risk (AAR): Tingkat risiko audit keseluruhan yang bersedia ditanggung auditor 29, 32.
+5. Perbandingan 3 Metode Utama Sampling Dolar
+Chapter 17 menjelaskan tiga metode sampling utama untuk pengujian rincian saldo 5:
+Fitur Utama,Nonstatistical Sampling,Monetary Unit Sampling (MUS),Variables Sampling (Difference Estimation)
+Definisi Unit Sampling,Akun fisik / pelanggan individual 13,Setiap unit mata uang (\$1 / Rp1) individual 14,"Akun fisik / item populasi 33, 34"
+Stratifikasi Populasi,"Dibuat manual oleh auditor ke dalam beberapa stratum nilai buku 11, 12",Otomatis: Akun berukuran besar memiliki peluang terpilih lebih tinggi secara proporsional 35,"Memerlukan perhitungan standar deviasi (\\(SD\\)) populasi 36, 37"
+Penentuan Ukuran Sampel,Formula AICPA sederhana: \\(\frac{\text{Populasi} \times \text{Confidence Factor}}{\text{TM}}\\) 19,Tabel statistik MUS / perangkat lunak audit berdasarkan ARIA & rasio salah saji 477–479,"Formula kurva normal berdasarkan ARIA, ARIR, \\(SD\\), dan TM 38"
+Proyeksi Salah Saji (Point Estimate),"Rata-rata tertimbang persentase salah saji per stratum \\(\times\\) nilai buku stratum 23, 24","Proyeksi persentase salah saji per interval sampling (Sampling Interval) 39, 40",Rata-rata salah saji per sampel (\\(\bar{e}\\)) \\(\times\\) total jumlah populasi (\\(N\\)) 41
+Evaluasi Risiko Sampling,Penilaian kualitatif selisih antara Point Estimate dan TM 42,Perhitungan matematis Upper Misstatement Bound (Basic Precision + Projected Misstatement + Incremental Allowance) 43-45,"Perhitungan batas interval keyakinan (Lower & Upper Confidence Limits) 46, 47"
+Kelebihan & Kelemahan,"Fleksibel & praktis, tetapi tidak mengukur risiko sampling secara kuantitatif matematis 42, 48.","Efisien untuk populasi dengan sedikit kesalahan, tetapi terlalu konservatif jika banyak kesalahan ditemukan dan sulit untuk saldo nol/kredit 471, 494–497.","Menggunakan standar deviasi distribusi normal, sangat efisien untuk sampel heterogen dengan banyak temuan salah saji 34, 49."
+6. Tindakan Auditor Jika Populasi Ditolak
+Jika hasil evaluasi menunjukkan bahwa total estimasi salah saji (Point Estimate + Risiko Sampling / Upper Bound) melebihi Tolerable Misstatement, populasi dinyatakan ditolak 24, 50. Auditor dapat mengambil salah satu dari 4 opsi tindakan 457–461:
+1. Menunda Pengambilan Keputusan: Menunggu hingga pengujian pada area audit lain selesai untuk melihat apakah ada salah saji yang saling menutupi (offsetting misstatements) 50.
+2. Memperluas Ukuran Sampel (Increase Sample Size): Mengambil sampel tambahan untuk mengurangi risiko sampling (sampling risk), sehingga batas atas salah saji menurun 51.
+3. Meminta Klien Mengoreksi Catatan Akuntansi: Klien diminta melakukan investigasi dan penyesuaian jurnal (audit adjustment) atas salah saji factual yang ditemukan, kemudian auditor menguji ulang sisa populasi 52, 53.
+4. Modifikasi Laporan Audit: Jika klien menolak melakukan penyesuaian atas salah saji material tersebut, auditor harus mengeluarkan opini yang disesuaikan (Qualified atau Adverse) 50, 54, 55.
+📊 Apakah Anda ingin mensimulasikan perhitungan ukuran sampel atau perhitungan batas atas salah saji (Upper Misstatement Bound) MUS dengan angka contoh tertentu?
