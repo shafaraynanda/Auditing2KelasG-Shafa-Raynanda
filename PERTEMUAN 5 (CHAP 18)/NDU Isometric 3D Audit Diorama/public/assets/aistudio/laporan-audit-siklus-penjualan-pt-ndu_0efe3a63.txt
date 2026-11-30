@@ -1,0 +1,145 @@
+================================================================================
+LAPORAN HASIL AUDIT INDEPENDEN & KERTAS KERJA PEMERIKSAAN (KKP)
+SIKLUS PENJUALAN DAN PENAGIHAN PT NUSANTARA DISTRIBUSI UTAMA (NDU)
+================================================================================
+Entitas Klien       : PT Nusantara Distribusi Utama (NDU)
+Periode Audit       : Tahun Buku 31 Desember 2023
+Standar Audit Acuan : SA 240, SA 315, SA 330, SA 505 & Arens 18th Ed. Chapter 14
+Tim Auditor         : Tim Audit KAP Profesional & Rekan
+Tanggal KKP         : 15 November 2026
+================================================================================
+
+1. RINGKASAN EKSEKUTIF
+--------------------------------------------------------------------------------
+Berdasarkan pengujian pengendalian (Tests of Controls - TOC) dan pengujian 
+substantif atas transaksi (Substantive Tests of Transactions - STOT) pada 
+PT Nusantara Distribusi Utama (NDU) untuk periode yang berakhir 31 Desember 2023, 
+tim auditor menemukan 5 anomali utama yang mengindikasikan kelemahan signifikan 
+pada pengendalian internal berbasis ERP serta pelanggaran asersi manajemen.
+
+Total potensi salah saji moneter dari kelima anomali tersebut mencapai 
+Rp480.050.000. Karena Risiko Pengendalian (Control Risk - CR) dinilai HIGH, 
+Risiko Deteksi yang Direncanakan (Planned Detection Risk - PDR) ditetapkan LOW. 
+Hal ini mengharuskan perluasan sampel dan pengubahan strategi pengujian saldo 
+piutang pada Phase III (Arens Bab 16).
+
+--------------------------------------------------------------------------------
+2. MATRIKS TEMUAN ANOMALI AUDIT (ANOMALI 1 - 5)
+--------------------------------------------------------------------------------
+Kode Anomali : ANOMALI 1
+- Ref Transaksi   : Faktur INV-2023-1150 (PT Toko Bersama) - Rp210.000.000
+- Asersi Melanggar: Keberadaan / Keterjadian (Occurrence)
+- Defisiensi ERP  : Bypass otorisasi ERP memuat penagihan tanpa pengiriman fisik
+                    (Bill of Lading Kosong / Potensi Sham Sales).
+- Metodologi Audit: Vouching (Pengujian Mundur dari Jurnal Penjualan ke BL/SO).
+- Dampak Moneter  : Rp210.000.000 (Overstatement Pendapatan & Piutang)
+- Rekomendasi     : Jurnal Koreksi Penjualan Fiktif Rp210 Juta dan perluasan 
+                    sampel Konfirmasi Positif Piutang.
+
+Kode Anomali : ANOMALI 2
+- Ref Transaksi   : Faktur INV-2023-1202 (UD Sentosa Abadi) - Rp67.000.000
+- Asersi Melanggar: Akurasi (Accuracy)
+- Defisiensi ERP  : Pemberian diskon manual 15% di luar Master Price List tanpa 
+                    kontrol otorisasi persetujuan Sales Manager.
+- Metodologi Audit: Vouching (Faktur ke Master Price List ERP).
+- Dampak Moneter  : Rp10.050.000 (Selisih Nilai Penjualan)
+- Rekomendasi     : Jurnal Koreksi Pendapatan Penjualan Rp10,05 Juta & perbaikan 
+                    modul otorisasi diskon ERP.
+
+Kode Anomali : ANOMALI 3
+- Ref Transaksi   : Pengiriman BL-7995 (CV Mitra Baru) - Rp115.000.000
+- Asersi Melanggar: Kelengkapan (Completeness) & Cutoff
+- Defisiensi ERP  : Pengiriman tanggal 31 Desember 2023 baru difakturkan tanggal 
+                    5 Januari 2024. Pemeriksaan sequence gap harian pengiriman 
+                    akhir tahun tidak berjalan.
+- Metodologi Audit: Tracing (Pengujian Maju dari Dokumen Pengiriman BL ke Jurnal).
+- Dampak Moneter  : Rp115.000.000 (Understatement Pendapatan 2023)
+- Rekomendasi     : Jurnal Penyesuaian Cutoff Penjualan (Adjusting Journal Entry) 
+                    per 31 Desember 2023.
+
+Kode Anomali : ANOMALI 4
+- Ref Transaksi   : Cek Penerimaan Kas CR-2023-1012 (PT Indah Permai) - Rp95.000.000
+- Asersi Melanggar: Timing / Cash Receipts
+- Defisiensi ERP  : Kasir memegang cek selama 7 hari sebelum disetor ke bank 
+                    tanpa pengawasan langsung dan prelisting kas harian 
+                    (Indikasi Risiko Lapping).
+- Metodologi Audit: Tracing (Prelisting Kas ke Deposit Slip Bank).
+- Dampak Moneter  : Rp95.000.000 (Risiko Keterlambatan Deposit / Lapping)
+- Rekomendasi     : Audit khusus Pembuktian Kas (Proof of Cash) dan evaluasi 
+                    pemisahan fungsi kasir.
+
+Kode Anomali : ANOMALI 5
+- Ref Transaksi   : Pelunasan Kas CR-2023-1105 (UD Sentosa Abadi) - Rp50.000.000
+- Asersi Melanggar: Klasifikasi & Akurasi
+- Defisiensi ERP  : Input pelunasan kas diproses tanpa verifikasi dokumen 
+                    pendukung Remittance Advice.
+- Metodologi Audit: Vouching (Jurnal Kas ke Remittance Advice).
+- Dampak Moneter  : Rp50.000.000 (Risiko Misklasifikasi Pelunasan Faktur)
+- Rekomendasi     : Konfirmasi rincian faktur terutang ke UD Sentosa Abadi.
+
+--------------------------------------------------------------------------------
+REKAPITULASI MONETER: Total Potensi Salah Saji = Rp480.050.000
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+3. ANALISIS ARBITRASE PENGUJIAN (VOUCHING VS TRACING)
+--------------------------------------------------------------------------------
+Sesuai metodologi Arens Chapter 14:
+1. VOUCHING (Pengujian Mundur):
+   - Arah: Jurnal Penjualan -> Faktur -> Bill of Lading -> Sales Order.
+   - Tujuan: Memastikan Asersi Keberadaan (Occurrence) untuk mendeteksi kecurangan 
+     penjualan fiktif / overstatement (Diterapkan pada Anomali 1 & 2).
+
+2. TRACING (Pengujian Maju):
+   - Arah: Dokumen Pengiriman (Bill of Lading) -> Faktur -> Jurnal Penjualan.
+   - Tujuan: Memastikan Asersi Kelengkapan (Completeness) untuk mendeteksi 
+     pengiriman unbilled / understatement (Diterapkan pada Anomali 3 & 4).
+
+--------------------------------------------------------------------------------
+4. IMPLIKASI RISIKO AUDIT PHASE II TERHADAP PHASE III
+--------------------------------------------------------------------------------
+Berdasarkan Audit Risk Model: PDR = AAR / (IR x CR)
+- Control Risk (CR) = High (Tinggi) akibat temuan Anomali 1 - 5.
+- Planned Detection Risk (PDR) = Low (Sangat Rendah).
+
+Implikasi Pengujian Saldo Piutang Usaha (Phase III - Bab 16):
+1. Konfirmasi Piutang Usaha:
+   - Memperluas sampel konfirmasi positif per 31 Desember 2023.
+   - Meniadakan penggunaan konfirmasi negatif.
+2. Pengujian Cutoff Penjualan:
+   - Memperluas rentang uji Bill of Lading dari 5 hari menjadi 15 hari 
+     sebelum dan sesudah 31 Desember 2023.
+3. Evaluasi Cadangan Kerugian Piutang:
+   - Melakukan pengujian rincian umur piutang (Aged Trial Balance).
+   - Memverifikasi penerimaan kas setelah tanggal neraca (subsequent cash receipts).
+
+--------------------------------------------------------------------------------
+5. RINGKASAN FINANSIAL AUDITED PT NDU (TAHUN 2023)
+--------------------------------------------------------------------------------
+Laporan Laba Rugi Komprehensif:
+- Pendapatan Penjualan Kredit     : Rp 14.500.000.000
+- Pendapatan Penjualan Tunai      : Rp  2.300.000.000
+- Total Pendapatan Bruto          : Rp 16.800.000.000
+- Retur & Pengurangan Harga       : (Rp  350.000.000)
+- Pendapatan Penjualan Bersih     : Rp 16.450.000.000
+- Beban Pokok Penjualan (HPP)     : (Rp 11.200.000.000)
+- Laba Kotor                      : Rp  5.250.000.000
+- Total Beban Operasional         : (Rp  2.585.000.000)
+- Laba Operasional (EBIT)         : Rp  2.665.000.000
+- Beban Pajak Penghasilan (22%)   : (Rp  586.300.000)
+- Laba Bersih Setelah Pajak       : Rp  2.078.700.000
+
+Laporan Posisi Keuangan (Neraca) - Aset Lancar:
+- Kas dan Setara Kas              : Rp  1.850.000.000
+- Piutang Usaha Bruto             : Rp  3.420.000.000
+- Penyisihan Piutang Ragu-Ragu    : (Rp  245.000.000)
+- Piutang Usaha Bersih            : Rp  3.175.000.000
+- Persediaan Barang Dagangan      : Rp  4.120.000.000
+- Biaya Dibayar Di Muka           : Rp    210.000.000
+- TOTAL ASET LANCAR               : Rp  9.355.000.000
+- TOTAL ASET                      : Rp 17.855.000.000
+
+================================================================================
+KAP PROFESIONAL AUDIT & REKAN
+Tim Audit Independen PT Nusantara Distribusi Utama (NDU)
+================================================================================

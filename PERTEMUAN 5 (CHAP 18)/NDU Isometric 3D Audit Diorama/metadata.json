@@ -1,0 +1,6 @@
+{
+  "name": "PT NDU 3D Isometric Audit Diorama",
+  "description": "Interactive 3D isometric diorama and audit simulation for PT Nusantara Distribusi Utama (NDU) Sales and Collection Cycle (FY 2023).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
